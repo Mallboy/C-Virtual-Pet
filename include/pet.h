@@ -1,6 +1,6 @@
 #ifndef PET_H
 #define PET_H
-#define PET_HUNGER_MAX 100
+#define PET_HUNGER_MAX 50
 #define PET_FEED_AMOUNT 20
 
 typedef struct

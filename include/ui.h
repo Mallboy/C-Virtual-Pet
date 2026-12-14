@@ -1,5 +1,6 @@
 #ifndef UI_H
 #define UI_H
+#include "pet.h"
 
 typedef enum
 {
@@ -11,5 +12,7 @@ typedef enum
 Button ui_read_button(void);
 
 void ui_sleep(int ms);
+
+void ui_draw(const Pet *pet);
 
 #endif

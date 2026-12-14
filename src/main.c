@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "pet.h"
 #include "ui.h"
 
@@ -9,15 +8,16 @@ int main(void)
 {
 	Pet pet;
 	pet_init(&pet);
+	ui_draw(&pet);
 
 	int loopCounter = 0;
+	int oldHunger = pet.hunger;
 	while (1)
 	{
 		loopCounter = (loopCounter + 1) % LOOPS_PER_TICK;
 		if (loopCounter == 0)
 		{
 			pet_tick(&pet);
-			printf("Pet Hunger: %d\n", pet.hunger);
 		}
 
 		Button button = ui_read_button();
@@ -29,7 +29,12 @@ int main(void)
 		else if (button == BUTTON_FEED)
 		{
 			pet_feed(&pet);
-			printf("Pet Hunger: %d\n", pet.hunger);
+		}
+
+		if (oldHunger != pet.hunger)
+		{
+			ui_draw(&pet);
+			oldHunger = pet.hunger;
 		}
 
 		ui_sleep(LOOP_MS);
