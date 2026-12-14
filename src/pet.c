@@ -12,3 +12,10 @@ void pet_tick(Pet *pet)
 		pet->hunger++;
 	}
 }
+
+void pet_feed(Pet *pet)
+{
+	pet->hunger = (pet->hunger - PET_FEED_AMOUNT > 0)
+										? pet->hunger - PET_FEED_AMOUNT
+										: 0;
+}
