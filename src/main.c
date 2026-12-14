@@ -1,7 +1,11 @@
 #include <stdio.h>
+#include "pet.h"
 
 int main(void)
 {
-	printf("Hello, World!\n");
+	Pet pet;
+	pet_init(&pet);
+
+	printf("Pet Hunger: %d\n", pet.hunger);
 	return 0;
 }
