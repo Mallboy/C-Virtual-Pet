@@ -2,9 +2,9 @@ CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -g -Iinclude
 
 # build rule
-build/pet.exe: src/main.c src/pet.c include/pet.h
+build/pet.exe: src/main.c src/pet.c src/ui.c include/pet.h include/ui.h
 	if not exist build mkdir build
-	$(CC) $(CFLAGS) src/main.c src/pet.c -o build/pet.exe
+	$(CC) $(CFLAGS) src/main.c src/pet.c src/ui.c -o build/pet.exe
 
 # run rule
 run: build/pet.exe
