@@ -14,4 +14,10 @@ run: build/pet.exe
 clean:
 	if exist build rmdir /s /q build
 
-.PHONY: run clean
+# test rule
+test: tests/test_pet.c src/pet.c include/pet.h
+	if not exist build mkdir build
+	$(CC) $(CFLAGS) tests/test_pet.c src/pet.c -o build/test_pet.exe
+	build\test_pet.exe
+
+.PHONY: run clean test
